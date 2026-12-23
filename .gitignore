@@ -1,0 +1,31 @@
+# Bağımlılıklar ve derleme çıktıları
+node_modules/
+/dagitim/
+/yayin/
+
+# Oyun kayıtları ve ayarlar (kişisel)
+data/
+*.json.yeni
+.env
+.env.*
+!.env.ornek
+
+# Kişisel notlar, ekran görüntüleri ve test çıktıları
+SABAH_OZETI.md
+OZET.md
+PROMPT.md
+/ekran/
+/mevcut/
+test/sonuc/
+
+# Güvenlik denetimi ham raporları
+security-audit*/
+guvenlik-denetimi/
+REPORT.md
+FINDINGS-DETAIL.md
+NEEDS-VALIDATION.md
+
+# Diğer
+*.log
+/yedek/
+.DS_Store

@@ -1,0 +1,16 @@
+{
+  "name": "akvaryum",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "sunucu.js",
+  "scripts": {
+    "start": "node sunucu.js"
+  },
+  "dependencies": {
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "pixi.js": "8.24.0"
+  }
+}

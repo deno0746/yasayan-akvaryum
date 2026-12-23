@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06161c"><title>Yaşayan Akvaryum</title><link rel="stylesheet" href="/oyun.css"></head>
+<body>
+<div id="kart" class="kart" aria-live="polite"><div id="satir1">Bağlanıyor…</div><div id="satir2" class="ince"></div><div id="satir3" class="ince"></div></div>
+
+<nav class="arac" aria-label="Menü">
+ <button type="button" class="arac-d" data-panel="bakim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c3.2 4 5.5 7.2 5.5 10.2a5.5 5.5 0 0 1-11 0c0-3 2.3-6.2 5.5-10.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Bakım</span></button>
+ <button type="button" class="arac-d" data-panel="dukkan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Dükkân</span><i class="rozet" id="dukkanRozet" hidden></i></button>
+ <button type="button" class="arac-d" data-panel="gunluk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h10.5a1.5 1.5 0 0 1 1.5 1.5v15.5H7.5A1.5 1.5 0 0 1 6 19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 8h5M9.5 11.5h5M9.5 15h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Günlük</span></button>
+ <button type="button" class="arac-d" data-panel="album"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17 13.6l1 2.2 2.4.3-1.8 1.6.5 2.4-2.1-1.2-2.1 1.2.5-2.4-1.8-1.6 2.4-.3z" fill="currentColor"/></svg><span>Albüm</span></button>
+ <button type="button" class="arac-d" data-panel="ayarlar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Ayarlar</span></button>
+</nav>
+
+<button id="ses" class="dugme" type="button" aria-label="Ortam sesi" aria-pressed="false" title="Ortam sesi">
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path id="sesDalga" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path id="sesKapali" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+
+<div class="yan-d">
+ <button id="fotoDugme" class="dugme yuvarlak" type="button" aria-label="Fotoğraf çek" title="Fotoğraf çek"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.2l1.5-2h5.6l1.5 2h2.2A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+ <button id="yemDugme" class="dugme yuvarlak" type="button" aria-label="Elle besle" aria-pressed="false" title="Elle besle: suya dokun, yem orada düşsün"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V4.5a1.5 1.5 0 0 1 3 0V10m0-.5V6a1.5 1.5 0 0 1 3 0v7.5c0 3.6-2.6 6.5-6 6.5-2.4 0-3.9-1.2-5.2-3.2L4 12.6a1.4 1.4 0 0 1 2.2-1.7L8 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="3.5" r="1.2" fill="currentColor"/><circle cx="21" cy="6.5" r="1" fill="currentColor"/></svg></button>
+</div>
+<div id="flas" class="flas" aria-hidden="true"></div>
+<div id="yemIpucu" class="yem-ipucu" role="status" hidden>Yem bırakmak için suya dokun</div>
+<div id="bildirimler" class="bildirimler" role="status" aria-live="polite"></div>
+
+<dialog id="isimPencere" class="pencere kucuk" aria-labelledby="isimBaslik">
+ <form id="isimForm" novalidate>
+  <h2 id="isimBaslik">Akvaryumuna hoş geldin</h2>
+  <p>İlk sakinin, karnı burnunda bir dişi lepistes. Birkaç gün içinde doğuracak.</p>
+  <label for="isimGir">Ona bir isim ver</label>
+  <input id="isimGir" name="ad" maxlength="20" autocomplete="off" spellcheck="false" required aria-describedby="isimYardim isimHata">
+  <p id="isimYardim" class="yardim">En fazla 20 harf.</p>
+  <p id="isimHata" class="hata" role="alert"></p>
+  <button class="ana-d" type="submit">Akvaryumu başlat</button>
+ </form>
+</dialog>
+
+<dialog id="panel" class="pencere panel" aria-labelledby="panelBaslik">
+ <header class="panel-bas"><h2 id="panelBaslik"></h2>
+  <button type="button" class="kapat" id="panelKapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+ <div id="panelIcerik" class="icerik"></div>
+</dialog>
+
+<dialog id="onayPencere" class="pencere kucuk" aria-labelledby="onayBaslik">
+ <h2 id="onayBaslik"><svg class="ikon-uyari" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9.5 16.5h-19z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.1" fill="currentColor"/></svg><span id="onayBaslikYazi">Dikkat: uyumsuzluk var</span></h2>
+ <ul id="onayListe" class="uyari-liste"></ul>
+ <p class="yardim" id="onayYardim">Yine de alırsan balıklar strese girebilir, kovalanabilir ya da yenebilir.</p>
+ <div class="satir-d"><button type="button" id="onayVazgec" class="ikinci-d">Vazgeç</button><button type="button" id="onayAl" class="uyari-d">Yine de al</button></div>
+</dialog>
+
+<dialog id="kutlama" class="pencere kutlama" aria-labelledby="kutlamaBaslik">
+ <div class="kabarciklar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <h2 id="kutlamaBaslik"></h2><p id="kutlamaYazi"></p>
+ <div class="satir-d"><button type="button" class="ikinci-d" id="kutlamaBak" hidden>Bak</button><button type="button" class="ana-d" id="kutlamaKapat">Harika!</button></div>
+</dialog>
+
+<dialog id="balikKart" class="pencere kucuk balik-kart" aria-labelledby="bkAd">
+ <header class="panel-bas"><h2 id="bkAd"></h2>
+  <button type="button" class="kapat" id="bkKapat" aria-label="Kapat"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+ <canvas id="bkResim" width="240" height="120" aria-hidden="true"></canvas>
+ <dl id="bkBilgi" class="bk-bilgi"></dl>
+ <form id="bkForm" class="bk-form" novalidate>
+  <label for="bkIsim">İsim ver</label>
+  <div class="bk-satir"><input id="bkIsim" maxlength="20" autocomplete="off" spellcheck="false" aria-describedby="bkHata"><button class="ana-d" type="submit">Kaydet</button></div>
+  <p id="bkHata" class="hata" role="alert"></p>
+ </form>
+ <div class="satir-d"><button type="button" class="ikinci-d" id="bkAile">Aile ağacı</button></div>
+</dialog>
+
+<dialog id="aileAgaci" class="pencere aile" aria-labelledby="aaBaslik">
+ <header class="panel-bas"><h2 id="aaBaslik">Aile ağacı</h2>
+  <button type="button" class="kapat" id="aaKapat" aria-label="Kapat"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+ <div id="aaIcerik" class="aa-icerik"></div>
+</dialog>
+
+<dialog id="yokkenPencere" class="pencere kucuk yokken" aria-labelledby="ykBaslik">
+ <h2 id="ykBaslik">Sen yokken</h2>
+ <ul id="ykKartlar" class="yk-kartlar"></ul>
+ <button type="button" class="ana-d" id="ykKapat">Akvaryuma dön</button>
+</dialog>
+
+<script src="/lib/pixi.min.js"></script><script src="/lib/pixi-unsafe-eval.min.js"></script>
+<script src="/js/cizim.js"></script><script src="/js/sahne.js"></script><script src="/js/arayuz.js"></script><script src="/js/ana.js"></script>
+</body></html>
